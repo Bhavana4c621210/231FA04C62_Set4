@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/kuruk/OneDrive/Desktop/231FA04C62_Set4/mlruns/1/models/m-60cf38e0845340b7b37d10c9710df14f/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-60cf38e0845340b7b37d10c9710df14f
+model_size_bytes: 1887
+model_uuid: m-60cf38e0845340b7b37d10c9710df14f
+prompts: null
+run_id: bd091c02ff034799be1dab6fd7f8a173
+utc_time_created: '2026-12-05 06:45:10.577304'

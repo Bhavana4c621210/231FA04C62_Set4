@@ -1,0 +1,38 @@
+
+name: Air Quality CI-CD
+
+on: [push, pull_request]
+
+jobs:
+  validate-and-train:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: pip install pandas numpy matplotlib seaborn scikit-learn joblib pytest
+
+      - name: Code Validation
+        run: python -m py_compile eda.py preprocessing.py train.py pipeline.py mlflow_tracking.py
+
+      - name: Automated Testing
+        run: python -m pytest tests -v
+
+      - name: Train Models
+        run: python train.py
+
+      - name: Model Performance Validation
+        run: python -c "import pandas as pd; assert pd.read_csv('outputs/model_results.csv')['F1'].max() >= 0.60"
+
+      - name: Upload Models
+        uses: actions/upload-artifact@v4
+        with:
+          name: trained-models
+          path: models/
